@@ -1,0 +1,28 @@
+// Reconstructed from the deployed Worker on 2 Dec 2026. Check the compatibility date
+// and Durable Object migrations against the Cloudflare dashboard before deploying.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sutlej-bay",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "main": "src/worker.js",
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "ROOMS",
+        "class_name": "GameRoom"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "GameRoom"
+      ]
+    }
+  ]
+}
